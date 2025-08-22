@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiMzYjgyZjYiIHJ4PSI0Ii8+PHBhdGggZD0iTTIwIDRINEMyLjg5IDQgMiA0Ljg5IDIgNlYxOEMyIDE5LjExIDIuODkgMjAgNCAyMEgyMEMyMS4xMSAyMCAyMiAxOS4xMSAyMiAxOFY2QzIyIDQuODkgMjEuMTEgNCAyMCA0Wk0yMCAxOEg0VjhIMjBWMThaIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#3b82f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e40af" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BudgetMate" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="BudgetMate" />
+    
+    <!-- iOS Splash Screens -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-startup-image" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjExMzYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiMzYjgyZjYiLz48cGF0aCBkPSJNMjAgNEg0QzIuODkgNCAyIDQuODkgMiA2VjE4QzIgMTkuMTEgMi44OSAyMCA0IDIwSDIwQzIxLjExIDIwIDIyIDE5LjExIDIyIDE4VjZDMjIgNC44OSAyMS4xMSA0IDIwIDRaTTIwIDE4SDRWOEgyMFYxOFoiIGZpbGw9IndoaXRlIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzUwIiBoZWlnaHQ9IjEzMzQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiMzYjgyZjYiLz48cGF0aCBkPSJNMjAgNEg0QzIuODkgNCAyIDQuODkgMiA2VjE4QzIgMTkuMTEgMi44OSAyMCA0IDIwSDIwQzIxLjExIDIwIDIyIDE5LjExIDIyIDE4VjZDMjIgNC44OSAyMS4xMSA0IDIwIDRaTTIwIDE4SDRWOEgyMFYxOFoiIGZpbGw9IndoaXRlIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI0MiIgaGVpZ2h0PSIyMjA4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjM2I4MmY2Ii8+PHBhdGggZD0iTTIwIDRINEMyLjg5IDQgMiA0Ljg5IDIgNlYxOEMyIDE5LjExIDIuODkgMjAgNCAyMEgyMEMyMS4xMSAyMCAyMiAxOS4xMSAyMiAxOFY2QzIyIDQuODkgMjEuMTEgNCAyMCA0Wk0yMCAxOEg0VjhIMjBWMThaIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMTMiIHI9IjEuNSIgZmlsbD0id2hpdGUiLz48L3N2Zz4=" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)" />
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0iIzNiODJmNiIgcng9IjQiLz48cGF0aCBkPSJNMjAgNEg0QzIuODkgNCAyIDQuODkgMiA2VjE4QzIgMTkuMTEgMi44OSAyMCA0IDIwSDIwQzIxLjExIDIwIDIyIDE5LjExIDIyIDE4VjZDMjIgNC44OSAyMS4xMSA0IDIwIDRaTTIwIDE4SDRWOEgyMFYxOFoiIGZpbGw9IndoaXRlIi8+PGNpcmNsZSBjeD0iNyIgY3k9IjEzIiByPSIxLjUiIGZpbGw9IndoaXRlIi8+PC9zdmc+" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiMzYjgyZjYiIHJ4PSI0Ii8+PHBhdGggZD0iTTIwIDRINEMyLjg5IDQgMiA0Ljg5IDIgNlYxOEMyIDE5LjExIDIuODkgMjAgNCAyMEgyMEMyMS4xMSAyMCAyMiAxOS4xMSAyMiAxOFY2QzIyIDQuODkgMjEuMTEgNCAyMCA0Wk0yMCAxOEg0VjhIMjBWMThaIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiMzYjgyZjYiIHJ4PSI0Ii8+PHBhdGggZD0iTTIwIDRINEMyLjg5IDQgMiA0Ljg5IDIgNlYxOEMyIDE5LjExIDIuODkgMjAgNCAyMEgyMEMyMS4xMSAyMCAyMiAxOS4xMSAyMiAxOFY2QzIyIDQuODkgMjEuMTEgNCAyMCA0Wk0yMCAxOEg0VjhIMjBWMThaIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- SEO and Social -->
+    <meta name="description" content="Track your income, expenses, savings, and pautang with ease. A beautiful and intuitive personal finance tracker." />
+    <meta name="keywords" content="budget, finance, money, tracker, expenses, income, savings, pautang" />
+    <meta name="author" content="BudgetMate" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="BudgetMate - Personal Finance Tracker" />
+    <meta property="og:description" content="Track your income, expenses, savings, and pautang with ease" />
+    <meta property="og:image" content="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MzAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiMzYjgyZjYiLz48cGF0aCBkPSJNMjAgNEg0QzIuODkgNCAyIDQuODkgMiA2VjE4QzIgMTkuMTEgMi44OSAyMCA0IDIwSDIwQzIxLjExIDIwIDIyIDE5LjExIDIyIDE4VjZDMjIgNC44OSAyMS4xMSA0IDIwIDRaTTIwIDE4SDRWOEgyMFYxOFoiIGZpbGw9IndoaXRlIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" />
+    <meta property="og:url" content="https://iridescent-monstera-87bf38.netlify.app" />
+    <meta property="og:type" content="website" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BudgetMate - Personal Finance Tracker" />
+    <meta name="twitter:description" content="Track your income, expenses, savings, and pautang with ease" />
+    <meta name="twitter:image" content="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MzAiIHZpZXdCb3g9IjAgMCAxMjAwIDYzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MzAiIGZpbGw9IiMzYjgyZjYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTAsMjY1KSI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IndoaXRlIiByeD0iMTAiLz48cGF0aCBkPSJNODAgMTZINDBDMzYuNjg2MyAxNiAzNCAxOC42ODYzIDM0IDIyVjc4QzM0IDgxLjMxMzcgMzYuNjg2MyA4NCA0MCA4NEg4MEM4My4zMTM3IDg0IDg2IDgxLjMxMzcgODYgNzhWMjJDODYgMTguNjg2MyA4My4zMTM3IDE2IDgwIDE2Wk04MCA3OEg0MFYzNEg4MFY3OFoiIGZpbGw9IiMzYjgyZjYiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjU1IiByPSI2IiBmaWxsPSIjM2I4MmY2Ii8+PC9nPjx0ZXh0IHg9IjYwMCIgeT0iNDIwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJ1ZGdldE1hdGU8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSI0NzAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBlcnNvbmFsIEZpbmFuY2UgVHJhY2tlcjwvdGV4dD48L3N2Zz4=" />
+    
+    <title>BudgetMate</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+              
+              // Check for updates
+              registration.addEventListener('updatefound', () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    // New content is available, refresh the page
+                    if (confirm('New version available! Refresh to update?')) {
+                      window.location.reload();
+                    }
+                  }
+                });
+              });
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+      
+      // Install prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show install button or banner
+        const installBanner = document.createElement('div');
+        installBanner.innerHTML = `
+          <div style="position: fixed; top: 0; left: 0; right: 0; background: #3b82f6; color: white; padding: 12px; text-align: center; z-index: 9999; font-family: system-ui;">
+            <span style="margin-right: 12px;">📱 Install BudgetMate for the best experience!</span>
+            <button onclick="installApp()" style="background: white; color: #3b82f6; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-right: 8px;">Install</button>
+            <button onclick="this.parentElement.parentElement.remove()" style="background: transparent; color: white; border: 1px solid white; padding: 6px 12px; border-radius: 6px; cursor: pointer;">Later</button>
+          </div>
+        `;
+        document.body.appendChild(installBanner);
+      });
+      
+      function installApp() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+              console.log('User accepted the install prompt');
+            }
+            deferredPrompt = null;
+          });
+        }
+      }
+      
+      // Handle app installed
+      window.addEventListener('appinstalled', (evt) => {
+        console.log('App was installed');
+        // Remove install banner if present
+        const banner = document.querySelector('[style*="position: fixed"]');
+        if (banner) banner.remove();
+      });
+    </script>
+  </body>
+</html>
