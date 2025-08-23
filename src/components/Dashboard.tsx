@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ResetPinModal from './ResetPinModal'; 
 import { useNavigate } from 'react-router-dom';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import {
   TrendingUp,
   TrendingDown,
@@ -11,7 +11,6 @@ import {
   Eye,
   EyeOff,
   RotateCcw,   // <-- Added reset icon import
-  BarChart3,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useFinance } from '../contexts/FinanceContext';
@@ -90,12 +89,6 @@ export default function Dashboard() {
     '#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', 
     '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f59e0b'
   ];
-
-  // Prepare data for bar chart
-  const barChartData = expenseData.map((item, index) => ({
-    ...item,
-    fill: CHART_COLORS[index % CHART_COLORS.length]
-  }));
 
   const QuickActionButton = ({
     title,
@@ -347,7 +340,6 @@ export default function Dashboard() {
             <div className="flex items-center gap-2 mb-4">
               <div className="w-1 h-6 bg-gradient-to-b from-error-500 to-error-600 rounded-full"></div>
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <BarChart3 className="text-error-600" size={20} />
                 Expense Breakdown
               </h2>
               <div className="ml-auto text-sm font-bold text-gray-700">
@@ -356,43 +348,9 @@ export default function Dashboard() {
             </div>
             
             <div className="space-y-6">
-              {/* Bar Chart */}
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={barChartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                    <XAxis 
-                      dataKey="category" 
-                      tick={{ fontSize: 12 }}
-                      angle={-45}
-                      textAnchor="end"
-                      height={80}
-                    />
-                    <YAxis 
-                      tick={{ fontSize: 12 }}
-                      tickFormatter={(value) => `₱${(value / 1000).toFixed(0)}k`}
-                    />
-                    <Tooltip 
-                      formatter={(value: number) => [formatCurrency(value), 'Amount']}
-                      labelFormatter={(label) => `Category: ${label}`}
-                      contentStyle={{
-                        backgroundColor: 'white',
-                        border: '1px solid #e5e7eb',
-                        borderRadius: '8px',
-                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                      }}
-                    />
-                    <Bar 
-                      dataKey="amount" 
-                      radius={[4, 4, 0, 0]}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {/* Pie Chart */}
-              <div className="h-48">
+                {/* Pie Chart */}
+                <div className="h-48">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -421,9 +379,9 @@ export default function Dashboard() {
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              
-              {/* Category List */}
-              <div className="space-y-2">
+                
+                {/* Category List */}
+                <div className="space-y-2">
                 {expenseData.slice(0, 5).map((item, index) => (
                   <motion.div
                     key={item.category}
@@ -454,8 +412,8 @@ export default function Dashboard() {
                   </div>
                 )}
               </div>
-              </div>
             </div>
+          </div>
             
             {/* Top Expense Category Highlight */}
             {expenseData.length > 0 && (
@@ -480,47 +438,10 @@ export default function Dashboard() {
             )}
           </motion.div>
         )}
-        {/* Quick Actions */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}>
-          <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <div className="w-1 h-6 bg-gradient-to-b from-indigo-500 to-indigo-600 rounded-full"></div>
-            Quick Actions
-          </h2>
-          <div className="grid grid-cols-2 gap-3">
-            <QuickActionButton
-              title="Add Income"
-              onClick={() => navigate('/income')}
-              icon={<TrendingUp size={20} />}
-              color="bg-gradient-to-r from-success-500 to-success-600 hover:from-success-600 hover:to-success-700"
-              delay={0.9}
-            />
-            <QuickActionButton
-              title="Add Expense"
-              onClick={() => navigate('/expenses')}
-              icon={<TrendingDown size={20} />}
-              color="bg-gradient-to-r from-error-500 to-error-600 hover:from-error-600 hover:to-error-700"
-              delay={1.0}
-            />
-            <QuickActionButton
-              title="Add Savings"
-              onClick={() => navigate('/savings')}
-              icon={<PiggyBank size={20} />}
-              color="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700"
-              delay={1.1}
-            />
-            <QuickActionButton
-              title="Add Pautang"
-              onClick={() => navigate('/pautang')}
-              icon={<Handshake size={20} />}
-              color="bg-gradient-to-r from-warning-500 to-warning-600 hover:from-warning-600 hover:to-warning-700"
-              delay={1.2}
-            />
-          </div>
-        </motion.div>
-      </div>
-
+      
       {/* Reset PIN Modal */}
       {showResetPinModal && <ResetPinModal onClose={() => setShowResetPinModal(false)} />}
     </div>
+    </div>
   );
-}
+} 
