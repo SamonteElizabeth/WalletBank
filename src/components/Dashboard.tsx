@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import ResetPinModal from './ResetPinModal'; 
-import { useNavigate } from 'react-router-dom';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import {
   TrendingUp,
@@ -18,7 +17,6 @@ import { useFinance } from '../contexts/FinanceContext';
 export default function Dashboard() {
   const [userName, setUserName] = useState<string>('');
   const { income, expenses, savings, pautang, getFilteredData, getAvailableMonths } = useFinance();
-  const navigate = useNavigate();
   const [showBalance, setShowBalance] = useState(true);
   const [selectedMonth, setSelectedMonth] = useState<string>('');
   const availableMonths = getAvailableMonths();
@@ -90,33 +88,6 @@ export default function Dashboard() {
     '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f59e0b'
   ];
 
-  const QuickActionButton = ({
-    title,
-    onClick,
-    icon,
-    color,
-    delay,
-  }: {
-    title: string;
-    onClick: () => void;
-    icon: React.ReactNode;
-    color: string;
-    delay: number;
-  }) => (
-    <motion.button
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay, duration: 0.3 }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className={`flex items-center justify-center gap-2 p-3 rounded-xl text-white font-semibold shadow-lg transition-all duration-300 ${color} hover:shadow-xl`}
-      onClick={onClick}
-      type="button"
-    >
-      {icon}
-      <span className="text-xs font-medium">{title}</span>
-    </motion.button>
-  );
 
   const StatCard = ({
     title,
@@ -176,6 +147,7 @@ export default function Dashboard() {
                   : `Hi ${userName || 'there'}! 👋`}
               </h1>
             </div>
+          
             <div className="flex items-center gap-4">
               {/* Status Indicator */}
               <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-full shadow-sm">
