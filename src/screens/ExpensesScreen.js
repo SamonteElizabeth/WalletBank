@@ -91,6 +91,7 @@ export default function ExpensesScreen() {
           </Text>
         </View>
         {item.notes && <Text style={styles.expenseNotes}>{item.notes}</Text>}
+        }
       </View>
       <TouchableOpacity
         style={styles.deleteButton}

@@ -45,6 +45,7 @@ export default function DashboardScreen() {
       </View>
       <Text style={styles.statAmount}>{formatCurrency(amount)}</Text>
       {subtitle && <Text style={styles.statSubtitle}>{subtitle}</Text>}
+      }
     </LinearGradient>
   );
 

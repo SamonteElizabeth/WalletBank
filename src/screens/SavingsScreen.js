@@ -120,6 +120,7 @@ export default function SavingsScreen() {
           )}
 
           {item.notes && <Text style={styles.savingsNotes}>{item.notes}</Text>}
+          }
         </View>
       </View>
     );

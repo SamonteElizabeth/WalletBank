@@ -138,6 +138,7 @@ export default function PautangScreen() {
           </View>
 
           {item.notes && <Text style={styles.pautangNotes}>{item.notes}</Text>}
+          }
         </View>
         
         <TouchableOpacity

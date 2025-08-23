@@ -80,6 +80,7 @@ export default function IncomeScreen() {
           {new Date(item.date).toLocaleDateString()}
         </Text>
         {item.notes && <Text style={styles.incomeNotes}>{item.notes}</Text>}
+        }
       </View>
       <TouchableOpacity
         style={styles.deleteButton}
